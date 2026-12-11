@@ -1,0 +1,43 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="Script" path="res://scripts/sky_dome.gd" id="2_sky"]
+[ext_resource type="Script" path="res://scripts/lesson_manager.gd" id="3_lesson"]
+[ext_resource type="Script" path="res://scripts/instruction_panel.gd" id="4_panel"]
+[ext_resource type="Script" path="res://scripts/feedback.gd" id="5_feedback"]
+[ext_resource type="Script" path="res://scripts/desktop_player.gd" id="6_desktop"]
+[ext_resource type="Script" path="res://scripts/xr_player.gd" id="7_xr"]
+
+[node name="Main" type="Node3D"]
+script = ExtResource("1_main")
+
+[node name="SkyDome" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+script = ExtResource("2_sky")
+
+[node name="LessonManager" type="Node" parent="."]
+script = ExtResource("3_lesson")
+
+[node name="InstructionPanel" type="Node3D" parent="."]
+script = ExtResource("4_panel")
+
+[node name="Feedback" type="Node3D" parent="."]
+script = ExtResource("5_feedback")
+
+[node name="DesktopPlayer" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+script = ExtResource("6_desktop")
+
+[node name="XRPlayer" type="XROrigin3D" parent="."]
+script = ExtResource("7_xr")
+
+[node name="XRCamera" type="XRCamera3D" parent="XRPlayer"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+
+[node name="LeftHand" type="XRController3D" parent="XRPlayer"]
+tracker = &"left_hand"
+pose = &"aim"
+
+[node name="RightHand" type="XRController3D" parent="XRPlayer"]
+tracker = &"right_hand"
+pose = &"aim"
