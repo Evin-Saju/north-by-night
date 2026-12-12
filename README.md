@@ -177,11 +177,10 @@ Every star is an `Area3D` with a large collision sphere, so stars are easy to hi
 
 ## Testing
 
-I have tested this with numerous people and the main feedback i got was the star names were overlapping. Using the controls you can see around and make it out if you zoom in real close but them being too close togther only came out after testing.
+I have tested this with numerous people and the main feedback I got was the star names were overlapping. Using the controls you can see around and make it out if you zoom in real close but them being too close togther only came out after testing.
 
 ## Reflection
 
-_## Reflection
 
 **What I learned**
 The biggest thing I learned on this project was shading in Godot. Before this, I had only used the default materials. Writing my own spatial shaders showed me how much control you get over how something looks. The star shader uses two sine waves with a random phase per star so every star twinkles differently, and the same shader handles the feedback colours (cyan for correct, red for wrong, gold for a hint). I also learned that making colours brighter than 1.0 is what triggers the environment glow, which is what makes the stars and constellation lines bloom. The background stars taught me that a shader can work out where a point is in the world, which I used to fade stars out as they sink below the horizon.
